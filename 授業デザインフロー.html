@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>まとめマップをつくる② 授業デザインフロー｜中1理科 P34-35</title>
+<meta name="description" content="中1理科「果実をつくらない花」のまとめマップを生徒自身が作る授業の3ページ授業デザイン。目指す子どもの姿・授業の組み立て・観察ツールを1セットでまとめた研究授業用資料。">
+<meta property="og:title" content="まとめマップをつくる② 授業デザインフロー｜中1理科 P34-35">
+<meta property="og:description" content="教科書を自分でインプットする『読むスキル』を身につける授業。目指す姿・授業デザイン・観察ツールの3ページ構成。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 16px;
+  background: #E8E8E0;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: #2A2A2E;
+}
+.page {
+  width: 1180px; min-height: 830px;
+  margin: 0 auto 28px;
+  background: #FAFAF5;
+  padding: 24px 32px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  page-break-after: always;
+}
+.page:last-child { page-break-after: auto; }
+
+@media print {
+  body { background: white; padding: 0; margin: 0; }
+  .page {
+    box-shadow: none;
+    margin: 0;
+    width: 297mm;
+    height: 210mm;
+    min-height: 0;
+    padding: 8mm 12mm;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 22px !important; margin-bottom: 4px !important; }
+  .sub { margin-bottom: 8px !important; font-size: 11px !important; }
+
+  /* Page 1 圧縮 */
+  .skill-banner { padding: 9px 16px !important; margin-bottom: 10px !important; gap: 12px !important; }
+  .skill-banner .banner-label { padding: 4px 10px !important; font-size: 11px !important; }
+  .skill-banner .banner-main { font-size: 13px !important; line-height: 1.4 !important; }
+  .skill-banner .banner-main b { font-size: 14px !important; }
+  .goal-section { padding: 9px 16px !important; margin-bottom: 9px !important; }
+  .goal-section h2 { font-size: 14px !important; margin-bottom: 5px !important; }
+  .goal-list { font-size: 12px !important; line-height: 1.55 !important; padding-left: 22px !important; }
+  .goal-list li { margin-bottom: 1px !important; }
+  .goal-list li .tag { font-size: 10px !important; padding: 0px 6px !important; margin-left: 4px !important; }
+  .future-grid { gap: 10px !important; margin-bottom: 10px !important; }
+  .future-card { padding: 8px 14px !important; }
+  .future-card .future-label { font-size: 12px !important; margin-bottom: 3px !important; }
+  .future-card .future-body { font-size: 12px !important; line-height: 1.5 !important; }
+  .why-card { padding: 6px 10px !important; margin-bottom: 0 !important; }
+  .why-card .why-title { font-size: 11px !important; margin-bottom: 4px !important; }
+  .why-steps .why-step { padding: 3px 5px !important; }
+  .why-steps .why-step .ws-name { font-size: 10px !important; margin-bottom: 1px !important; }
+  .why-steps .why-step .ws-effect { font-size: 8.5px !important; line-height: 1.25 !important; }
+  .why-steps .why-step .ws-stage { font-size: 8.5px !important; margin-bottom: 1px !important; padding: 0px 4px !important; }
+  .why-arrow { font-size: 12px !important; }
+  /* more-info(折りたたみ)を印刷時に展開表示 */
+  .more-info { margin-top: 5px !important; padding: 4px 8px !important; border-style: dashed !important; }
+  .more-info summary { display: none !important; }
+  .more-info > .more-content { display: block !important; padding: 0 !important; font-size: 8.5px !important; line-height: 1.35 !important; color: #333 !important; }
+  .more-content h4 { font-size: 9.5px !important; margin: 3px 0 1px !important; color: #7A4BC7 !important; }
+  .more-content h4:first-child { margin-top: 0 !important; }
+  .more-content p { margin: 1px 0 !important; font-size: 8.5px !important; line-height: 1.4 !important; }
+  .more-content .refs { font-size: 8px !important; margin-top: 3px !important; padding-top: 2px !important; line-height: 1.35 !important; }
+
+  /* Page 2 圧縮 */
+  .meta-row, .focus-row { padding: 5px 10px !important; margin-bottom: 5px !important; font-size: 11px !important; line-height: 1.45 !important; }
+  .focus-row .label { margin-bottom: 1px !important; }
+  .timebar { height: 22px !important; }
+  .tick { font-size: 11px !important; }
+  .tick::before { height: 10px !important; }
+  .spacer { height: 10px !important; }
+  .phases { margin-bottom: 6px !important; }
+  .phase { padding: 7px 10px !important; }
+  .phase h2 { font-size: 14px !important; margin-bottom: 3px !important; padding-right: 36px !important; }
+  .phase h2 .num { width: 18px !important; height: 18px !important; font-size: 11px !important; }
+  .phase .mins { font-size: 12px !important; top: 8px !important; right: 10px !important; }
+  .phase .desc { font-size: 11px !important; line-height: 1.4 !important; }
+  .phase .desc ul { padding-left: 14px !important; }
+  .steps-inline { padding: 5px !important; margin-top: 5px !important; gap: 3px !important; }
+  .step-mini { padding: 4px 4px !important; }
+  .step-mini .sname { font-size: 11px !important; margin-top: 2px !important; }
+  .step-mini .sdo { font-size: 9px !important; line-height: 1.3 !important; margin-top: 1px !important; }
+  .step-mini .sn { font-size: 10px !important; width: 16px !important; height: 16px !important; line-height: 16px !important; }
+  .lanes { margin-bottom: 0 !important; }
+  .lane-label { padding: 6px 8px !important; font-size: 11px !important; }
+  .lane-content { padding: 5px 4px !important; font-size: 10px !important; }
+  .lane-content .cell { padding: 2px 6px !important; line-height: 1.35 !important; }
+  .lane-content .cell ul { padding-left: 12px !important; }
+
+  /* Page 3 圧縮 */
+  .p3-head { margin-bottom: 6px !important; }
+  .p3-head h1 { font-size: 20px !important; }
+  .p3-head .desc { font-size: 10px !important; margin-top: 3px !important; }
+  .scale-banner { padding: 6px 10px !important; margin-bottom: 6px !important; gap: 10px !important; }
+  .scale-banner .scale-left h3 { font-size: 12px !important; margin-bottom: 3px !important; }
+  .scale7 { padding-top: 22px !important; }
+  .scale7-marker { font-size: 10px !important; padding: 2px 7px !important; }
+  .scale7-bar { height: 9px !important; }
+  .scale7-axis .col { padding-top: 4px !important; flex: 0 0 26px !important; }
+  .scale7-axis .n { font-size: 10px !important; }
+  .scale7-axis .lbl { font-size: 9px !important; }
+  .scale-banner .scale-right { font-size: 9.5px !important; line-height: 1.4 !important; padding: 5px 8px !important; }
+  .check-section h2 { font-size: 13px !important; margin-bottom: 3px !important; }
+  .check-section .desc-mini { font-size: 9px !important; margin-bottom: 3px !important; }
+  .checklist { grid-template-columns: 70px 56px 1fr 1fr !important; margin-bottom: 6px !important; }
+  .hcell { font-size: 10px !important; padding: 4px 6px !important; }
+  .stage { font-size: 10px !important; padding: 3px 4px !important; }
+  .axis { font-size: 9.5px !important; padding: 3px 5px !important; }
+  .design, .observe { padding: 3px 8px !important; font-size: 9.5px !important; line-height: 1.3 !important; }
+  .design .detail { font-size: 9px !important; line-height: 1.25 !important; }
+  .observe .memo { min-height: 12px !important; font-size: 9px !important; padding-top: 2px !important; margin-top: 2px !important; }
+  .design .main, .observe .main { margin-bottom: 1px !important; }
+  .checkbox { width: 11px !important; height: 11px !important; margin-right: 3px !important; }
+  .checkbox.checked::after { font-size: 9px !important; line-height: 9px !important; }
+  .obs-section h2 { font-size: 13px !important; margin-bottom: 4px !important; }
+  .observe-grid { gap: 8px !important; }
+  .obs-card { padding: 5px 9px !important; }
+  .obs-card .ttl { font-size: 11px !important; margin-bottom: 2px !important; }
+  .obs-card .body-s { font-size: 9px !important; margin-bottom: 4px !important; line-height: 1.35 !important; }
+  .obs-card .memo { min-height: 18px !important; font-size: 9px !important; padding-top: 3px !important; }
+}
+
+h1 { text-align: center; font-size: 28px; margin: 0 0 6px; color: #4A3C3A; }
+.theme-tag {
+  display: inline-block;
+  background: #FFF0F5; border: 2px solid #C92E4F;
+  padding: 3px 12px; border-radius: 16px;
+  color: #C92E4F; font-weight: 700; font-size: 13px;
+  margin: 0 6px;
+}
+.sub { text-align: center; color: #7A7070; font-size: 13px; margin-bottom: 14px; }
+.sub b { color: #4A3C3A; }
+
+/* ===== Page 1: 目指す姿 ===== */
+.skill-banner {
+  background: linear-gradient(135deg, #FFF6EE 0%, #FFFBE6 100%);
+  border: 3px solid #E8602A;
+  border-radius: 12px;
+  padding: 14px 22px;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 16px;
+}
+.skill-banner .banner-label {
+  background: #E8602A; color: white;
+  padding: 6px 14px; border-radius: 16px;
+  font-weight: 700; white-space: nowrap;
+  font-size: 13px;
+}
+.skill-banner .banner-main {
+  font-size: 15px; line-height: 1.55;
+  color: #3a3a3a;
+}
+.skill-banner .banner-main b { color: #E8602A; font-size: 17px; }
+
+.goal-section {
+  background: white;
+  border: 2px solid #2AA876;
+  border-radius: 12px;
+  padding: 14px 22px;
+  margin-bottom: 14px;
+}
+.goal-section h2 {
+  margin: 0 0 10px;
+  color: #2AA876;
+  font-size: 18px;
+}
+.goal-list {
+  margin: 0; padding-left: 26px;
+  font-size: 14px; line-height: 1.8;
+  color: #333;
+}
+.goal-list li { margin-bottom: 4px; }
+.goal-list li b { color: #2AA876; }
+.goal-list li .tag {
+  display: inline-block; font-size: 11px;
+  padding: 1px 8px; background: #EFFAF3;
+  border-radius: 8px; color: #2AA876;
+  margin-left: 6px; font-weight: 700;
+}
+
+.future-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 14px;
+}
+.future-card {
+  background: white;
+  border-radius: 12px;
+  padding: 13px 18px;
+  border-left: 6px solid;
+}
+.future-card.mid { border-color: #C29A2E; background: #FFFBE6; }
+.future-card.long { border-color: #7A4BC7; background: #F5F0FA; }
+.future-card .future-label {
+  font-weight: 700; font-size: 13px;
+  margin-bottom: 6px;
+}
+.future-card.mid .future-label { color: #C29A2E; }
+.future-card.long .future-label { color: #7A4BC7; }
+.future-card .future-body {
+  font-size: 13px; line-height: 1.6;
+  color: #333;
+}
+.future-card .future-body b { color: #4A3C3A; }
+
+/* なぜこの型が効くのか カード(Page 1 末尾) */
+.why-card {
+  background: white; border: 2px solid #7A4BC7; border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 12px;
+}
+.why-title {
+  font-weight: 700; color: #7A4BC7; font-size: 14px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.why-steps {
+  display: grid; grid-template-columns: 1fr 20px 1fr 20px 1fr 20px 1fr;
+  gap: 0; align-items: stretch;
+}
+.why-step {
+  background: #F5F0FA; border-radius: 8px; padding: 8px 10px;
+  text-align: center;
+}
+.why-step .ws-stage {
+  display: inline-block; font-size: 11px; color: #7A4BC7;
+  background: white; padding: 1px 7px; border-radius: 8px;
+  border: 1px solid #7A4BC7; font-weight: 700; margin-bottom: 4px;
+}
+.why-step .ws-name {
+  font-weight: 700; font-size: 13px; color: #4A3C3A; margin-bottom: 3px;
+}
+.why-step .ws-effect {
+  font-size: 11px; color: #555; line-height: 1.45;
+}
+.why-arrow {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #7A4BC7; font-weight: 900;
+}
+
+.more-info {
+  margin-top: 10px;
+  background: #F5F0FA;
+  border: 1px dashed #7A4BC7;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+.more-info summary {
+  cursor: pointer; font-size: 12px; font-weight: 700;
+  color: #7A4BC7; padding: 4px 0;
+  list-style: none;
+  display: flex; align-items: center; gap: 6px;
+}
+.more-info summary::-webkit-details-marker { display: none; }
+.more-info summary::before {
+  content: '▶'; font-size: 10px; transition: transform 0.2s;
+}
+.more-info[open] summary::before { transform: rotate(90deg); }
+.more-info[open] summary { border-bottom: 1px dashed #b8a4d4; margin-bottom: 8px; padding-bottom: 6px; }
+.more-content {
+  font-size: 12px; color: #333; line-height: 1.7;
+  padding: 4px 4px 8px;
+}
+.more-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+}
+.more-sec { padding: 2px 0; }
+.more-content h4 {
+  margin: 8px 0 3px; font-size: 13px; color: #7A4BC7;
+}
+.more-sec h4:first-child, .more-content > h4:first-child { margin-top: 0; }
+.more-content p { margin: 3px 0; }
+.more-content b { color: #4A3C3A; }
+.more-content .refs {
+  margin-top: 8px; padding-top: 5px; border-top: 1px dashed #b8a4d4;
+  font-size: 11px; color: #666; line-height: 1.5;
+}
+.more-content .refs a { color: #7A4BC7; }
+/* PDFでは折りたたみ非表示、HTMLでは折りたたみ動作 */
+
+/* ===== Page 2: 授業デザイン ===== */
+.meta-row {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px;
+  background: white; border: 2px solid #0070C0; border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 10px; font-size: 13px;
+}
+.meta-row .label { font-weight: 700; color: #0070C0; }
+.focus-row {
+  background: #FFF9E6; border: 2px dashed #C29A2E; border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 14px; font-size: 13px;
+  line-height: 1.55;
+}
+.focus-row .label { font-weight: 700; color: #C29A2E; display: block; margin-bottom: 3px; }
+
+.timebar {
+  position: relative; height: 34px;
+  background: linear-gradient(to right, #FFE0C7 0%, #FFE0C7 10%, #FFF6D9 10%, #FFF6D9 90%, #C7F2DE 90%, #C7F2DE 100%);
+  border-radius: 17px; border: 2px solid #ccc;
+}
+.tick {
+  position: absolute; top: -4px; font-size: 13px; font-weight: 700;
+  transform: translateX(-50%);
+}
+.tick::before {
+  content: ''; display: block; width: 2px; height: 14px;
+  background: #555; margin: 0 auto 3px;
+}
+.tick span { background: white; padding: 2px 7px; border-radius: 7px; border: 1px solid #aaa; white-space: nowrap; }
+.tick { white-space: nowrap; }
+.spacer { height: 18px; }
+
+.phases {
+  display: grid; grid-template-columns: 1.2fr 28px 8fr 28px 1.2fr;
+  gap: 0; align-items: stretch; margin-bottom: 14px;
+}
+.phase {
+  background: white; border-radius: 12px; padding: 12px 14px; border: 3px solid;
+  position: relative;
+}
+.phase.p1 { border-color: #E8602A; background: #FFF6EE; }
+.phase.p2 { border-color: #E8B923; background: #FFFBE6; }
+.phase.p3 { border-color: #2AA876; background: #EFFAF3; }
+.phase h2 { margin: 0 0 6px; font-size: 17px; display: flex; align-items: center; gap: 8px; padding-right: 48px; white-space: nowrap; }
+.p1 h2 { color: #E8602A; }
+.p2 h2 { color: #C29A2E; }
+.p3 h2 { color: #2AA876; }
+.phase h2 .num {
+  font-size: 13px; width: 22px; height: 22px; border-radius: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 900; color: white;
+}
+.p1 h2 .num { background: #E8602A; }
+.p2 h2 .num { background: #C29A2E; }
+.p3 h2 .num { background: #2AA876; }
+.phase .mins {
+  position: absolute; top: 12px; right: 14px; font-size: 15px; font-weight: 900;
+}
+.p1 .mins { color: #E8602A; }
+.p2 .mins { color: #C29A2E; }
+.p3 .mins { color: #2AA876; }
+
+.arrow-col {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; color: #888; font-weight: 900;
+}
+.phase .desc { font-size: 12px; line-height: 1.55; color: #3a3a3a; }
+.phase .desc ul { margin: 2px 0 0; padding-left: 16px; }
+.phase .desc li { margin-bottom: 2px; }
+.phase .desc li b { font-weight: 700; }
+.p1 .desc li b { color: #E8602A; }
+.p2 .desc li b { color: #C29A2E; }
+.p3 .desc li b { color: #2AA876; }
+
+.steps-inline {
+  margin-top: 8px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  background: white; border-radius: 8px; padding: 8px;
+  border: 2px dashed #C29A2E;
+}
+.step-mini {
+  background: #FFFBE6; border-radius: 6px; padding: 6px 6px;
+  text-align: center; position: relative;
+}
+.step-mini .sn {
+  display: inline-block; background: #C29A2E; color: white;
+  font-size: 11px; width: 18px; height: 18px; line-height: 18px;
+  border-radius: 9px; text-align: center; font-weight: 900;
+}
+.step-mini .sname { font-weight: 700; font-size: 13px; color: #4A3C3A; margin-top: 3px; }
+.step-mini .sdo { font-size: 10px; color: #555; line-height: 1.4; margin-top: 2px; }
+
+.lanes {
+  display: grid; grid-template-columns: 110px 1fr; gap: 0;
+  background: white; border: 2px solid #ccc; border-radius: 10px;
+  overflow: hidden;
+}
+.lane-label {
+  background: #EAEAEA; padding: 12px 10px; font-weight: 700;
+  border-right: 2px solid #ccc; font-size: 13px;
+  display: flex; align-items: center;
+}
+.lane-content {
+  display: grid; grid-template-columns: 1fr 6fr 2fr;
+  padding: 10px 6px; font-size: 12px; color: #555; gap: 6px;
+}
+.lane-content .cell { padding: 4px 10px; border-right: 1px dashed #ddd; line-height: 1.5; }
+.lane-content .cell:last-child { border-right: none; }
+.lane-content .cell ul { margin: 0; padding-left: 14px; }
+.lane-content .cell li { margin-bottom: 1px; }
+.lane.teacher .lane-label { background: #E0ECF5; color: #0070C0; }
+.lane.student .lane-label { background: #FFE9F0; color: #C92E4F; }
+.lane + .lane { border-top: 2px solid #ccc; }
+
+/* ===== Page 3: 観察ツール ===== */
+.p3-head { text-align: center; margin-bottom: 14px; }
+.p3-head h1 { font-size: 26px; margin: 0; }
+.p3-head .desc { font-size: 13px; color: #7A7070; margin-top: 6px; }
+
+/* 7段階スケール - Page 3 上部に薄く */
+.scale-banner {
+  background: white; border: 2px solid #2AA876; border-radius: 10px;
+  padding: 10px 16px; margin-bottom: 12px;
+  display: grid; grid-template-columns: 1fr 2fr; gap: 16px;
+  align-items: center;
+}
+.scale-banner .scale-left h3 {
+  margin: 0 0 6px; color: #2AA876; font-size: 14px;
+}
+.scale7 {
+  position: relative;
+  padding-top: 28px;
+}
+.scale7-marker {
+  position: absolute; top: 0; z-index: 2;
+  font-size: 11px; font-weight: 900; color: #C92E4F;
+  padding: 3px 10px; background: #FFF0F5; border: 2px solid #C92E4F;
+  border-radius: 12px; white-space: nowrap;
+}
+.scale7-marker::after {
+  content: ''; position: absolute; bottom: -8px; left: 50%;
+  width: 0; height: 0; transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #C92E4F;
+}
+.scale7-bar {
+  height: 12px;
+  background: linear-gradient(to right, #FFE0C7, #FFF6D9, #C7F2DE);
+  border-radius: 6px; border: 1px solid #ccc;
+}
+.scale7-axis {
+  display: flex; justify-content: space-between;
+  margin-top: 2px;
+}
+.scale7-axis .col {
+  flex: 0 0 32px; text-align: center; position: relative; padding-top: 6px;
+}
+.scale7-axis .col::before {
+  content: ''; position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 1px; height: 4px; background: #888;
+}
+.scale7-axis .n { display: block; font-size: 12px; font-weight: 700; color: #555; }
+.scale7-axis .lbl { display: block; font-size: 10px; font-weight: 700; color: #666; margin-top: 1px; white-space: nowrap; }
+
+.scale-banner .scale-right {
+  font-size: 11px; color: #555; line-height: 1.55;
+  background: #F5F5FA; padding: 8px 12px; border-radius: 6px;
+}
+.scale-banner .scale-right b { color: #E8602A; }
+
+/* 自己調整チェックリスト(コンパクト版) */
+.check-section h2 {
+  margin: 0 0 8px; font-size: 16px; color: #1F4E79;
+  display: flex; align-items: center; gap: 6px;
+}
+.check-section .desc-mini {
+  font-size: 11px; color: #888; margin-bottom: 6px;
+}
+
+.checklist {
+  background: white; border-radius: 10px; overflow: hidden;
+  border: 2px solid #1F4E79;
+  display: grid; grid-template-columns: 90px 70px 1fr 1fr;
+  margin-bottom: 12px;
+}
+.hcell {
+  background: #1F4E79; color: white; font-weight: 700; font-size: 12px;
+  padding: 6px 10px; border-right: 1px solid rgba(255,255,255,0.3);
+}
+.hcell.obs-last { border-right: none; }
+.hcell.dsn { background: #C29A2E; }
+.hcell.obs { background: #2AA876; border-right: none; }
+
+.stage {
+  background: #F5F5FA; padding: 6px 6px; font-weight: 700; font-size: 12px;
+  border-right: 1px solid #ddd; border-top: 1px solid #ddd;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.stage.span3 { grid-row: span 3; }
+.stage.span4 { grid-row: span 4; }
+.stage.span2 { grid-row: span 2; }
+
+.axis {
+  padding: 5px 8px; font-size: 11px; border-right: 1px solid #ddd;
+  border-top: 1px solid #ddd;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; text-align: center;
+}
+
+.design, .observe {
+  padding: 6px 12px; font-size: 11px; line-height: 1.45;
+  border-top: 1px solid #ddd;
+}
+.design { background: #FFF9E6; border-right: 1px solid #ddd; }
+.observe { background: #EFFAF3; }
+.design .main, .observe .main { margin-bottom: 2px; }
+.design .detail {
+  font-size: 10px; color: #8A6F20; font-weight: 700; line-height: 1.35;
+}
+.observe .memo {
+  margin-top: 3px; border-top: 1px dashed #aaa; padding-top: 3px;
+  min-height: 20px; font-size: 10px; color: #bbb;
+}
+.checkbox {
+  display: inline-block; width: 14px; height: 14px; border: 2px solid #555;
+  margin-right: 5px; vertical-align: middle;
+  background: white; border-radius: 3px;
+}
+.checkbox.checked { background: #C29A2E; }
+.checkbox.checked::after {
+  content: '✓'; color: white; font-size: 11px; font-weight: 900;
+  display: block; line-height: 12px; text-align: center;
+}
+.stage.miz { background: #FFE0C7; color: #E8602A; }
+.stage.jik { background: #FFF6D9; color: #C29A2E; }
+.stage.fur { background: #C7F2DE; color: #2AA876; }
+
+/* 見学ポイント */
+.obs-section h2 {
+  margin: 0 0 6px; font-size: 16px; color: #C92E4F;
+  display: flex; align-items: center; gap: 6px;
+}
+.observe-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+}
+.obs-card {
+  background: #EFFAF3; border: 2px solid #2AA876; border-radius: 10px;
+  padding: 8px 12px; font-size: 11px;
+}
+.obs-card .ttl { font-weight: 700; color: #2AA876; font-size: 12px; margin-bottom: 3px; }
+.obs-card .body-s { color: #333; line-height: 1.45; margin-bottom: 5px; font-size: 10px; }
+.obs-card .memo {
+  border-top: 1px dashed #aaa; padding-top: 4px; min-height: 24px;
+  font-size: 10px; color: #aaa;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ Page 1: 目指す姿 ============ -->
+<div class="page">
+  <h1>目指す姿 ─ どんな子になることを目指すのか</h1>
+  <div class="sub">
+    まとめマップをつくる② ／ 中1理科 P34-35 ／ <b>本時の「読むスキル」習得は、その先のどんな姿への布石なのか</b>
+    <span class="theme-tag">研究テーマ:子どもが主体感をもてる授業づくり〜自己調整〜</span>
+  </div>
+
+  <div class="skill-banner">
+    <span class="banner-label">📌 本時で身につけたい力</span>
+    <span class="banner-main">教科書から自分で <b>「点を選び ／ 線で結び ／ 面に編み ／ 言葉に戻す」</b> 力 ─ つまり、教科書を自分でインプットする<b>「読むスキル」</b></span>
+  </div>
+
+  <div class="goal-section">
+    <h2>🌱 本時の終わりに、こんな姿になっていてほしい</h2>
+    <ul class="goal-list">
+      <li>教科書の段落に、自分の言葉で <b>名前をつけられる</b><span class="tag">ラベリング</span></li>
+      <li>「使えそう」と思う語句を、本文から <b>自分で抜き出せる</b><span class="tag">抜き出し</span></li>
+      <li>抜き出した語句どうしの <b>関係に気づき、矢印で結べる</b><span class="tag">組み立て</span></li>
+      <li>マップを見ながら、<b>自分の言葉で文章を取り戻せる</b><span class="tag">文章化</span></li>
+      <li>詰まったら、<b>前のステップに戻ってよい</b>と分かっている<span class="tag">自己調整の芽</span></li>
+    </ul>
+  </div>
+
+  <div class="future-grid">
+    <div class="future-card mid">
+      <div class="future-label">🎯 1年後 ─ 中期ゴール</div>
+      <div class="future-body">自由進度学習で、<b>教科書を自力で読み込んで理解できる</b>学習者になっている。本時はその<b>1歩目・2歩目</b>。</div>
+    </div>
+    <div class="future-card long">
+      <div class="future-label">🌅 学校を出てから ─ 長期ゴール</div>
+      <div class="future-body">新しい本・新しい情報源を1人で読み解いて、自分の中に <b>「分かる」を自分の手で作れる</b> 大人。</div>
+    </div>
+  </div>
+
+  <div class="why-card">
+    <div class="why-title">📘 なぜこの「型」が「分かる」に近づくのか ─ 教科書を読むスキルの段階モデル</div>
+    <div class="why-steps">
+      <div class="why-step">
+        <span class="ws-stage">点</span>
+        <div class="ws-name">ラベリング・抜き出し</div>
+        <div class="ws-effect">バラバラの情報を<br>「点」として捉える</div>
+      </div>
+      <div class="why-arrow">→</div>
+      <div class="why-step">
+        <span class="ws-stage">線</span>
+        <div class="ws-name">組み立て(関係づけ)</div>
+        <div class="ws-effect">点と点の関係に気づき<br>「線」で結べる</div>
+      </div>
+      <div class="why-arrow">→</div>
+      <div class="why-step">
+        <span class="ws-stage">面</span>
+        <div class="ws-name">組み立て(構造化)</div>
+        <div class="ws-effect">線が編まれて<br>全体の「構造=面」が立ち上がる</div>
+      </div>
+      <div class="why-arrow">→</div>
+      <div class="why-step">
+        <span class="ws-stage">分かる</span>
+        <div class="ws-name">文章化</div>
+        <div class="ws-effect">面を自分の言葉に戻せたとき<br>「分かった」に届く</div>
+      </div>
+    </div>
+
+    <details class="more-info" open>
+      <summary>📖 もっと知りたい方は ─ この型の背景にある学習科学の話</summary>
+      <div class="more-content">
+        <div class="more-grid">
+          <div class="more-sec">
+            <h4>① 「分かる」を4段階で見る</h4>
+            <p>学習科学では、「分かった/分かってない」をもう少し細かく <b>4段階</b> に分けて捉えます。</p>
+            <p>
+              <b>① 点(事実的理解)</b>:個別の事実・用語を覚えている。<br>
+              <b>② 線(関係的理解)</b>:事実と事実の関係に気づける。「だから〜になる」と説明できる。<br>
+              <b>③ 面(構造的理解)</b>:全体の仕組みとして見えている。植物分類のツリーの中で、どの花がどこに位置づくか俯瞰できる。<br>
+              <b>④ 概念(概念的理解)</b>:具体を超えた原理として使える。別の単元でも同じ思考の型を応用できる。
+            </p>
+            <p>まとめマップを<b>自分でつくる活動</b>は、① → ② → ③ の移行を可視化する装置です。</p>
+          </div>
+          <div class="more-sec">
+            <h4>② 「読解」は国語だけのものではない</h4>
+            <p>「読解」と聞くと国語の話に思えますが、本質は <b>「情報を集めて関係づけ、構造として組み立てる」プロセス</b>。理科でも社会でも、すべての教科で必要になります。</p>
+            <p>「うちのクラスは読解力が足りない」と言う前に、授業の中で <b>要素を集め・関係を考え・構造化する時間</b> が確保されているか——を問い直すことが、本時の出発点です。</p>
+          </div>
+          <div class="more-sec">
+            <h4>③ なぜ「完成マップを配る」だけではダメか</h4>
+            <p>すでに整理された完成マップを配るだけでは <b>「①点を増やす」</b> 効果しか起きません。コンセプトマップ研究のメタ分析でも、教師が用意したものを与えるより、生徒自身に作らせる方が理解度が高いという結果です。</p>
+            <p>生徒自身が手を動かして組み立てる経験を通して初めて、 <b>②線・③面 の理解が駆動</b> します。本時の「型」は、その経験を全員に体験させるための<b>足場</b>です。</p>
+          </div>
+          <div class="more-sec">
+            <h4>④ 本時の位置づけ ─ 自由進度学習までの道のり</h4>
+            <p>今日はまだ、教師が「型の手順」を提示する一斉指導(目盛り1)です。型が定着したあと、徐々に:</p>
+            <p>
+              ・何をラベルにするか自分で決める<br>
+              ・どんな関係を引くか自分で決める<br>
+              ・いつ・どれだけの時間を使うか自分で決める
+            </p>
+            <p>…と委ねを広げ、最終的に <b>「教科書を自分でインプットできる」状態 = 自由進度学習が成立する段階</b> に近づけていきます。今日はその<b>1歩目・2歩目</b>。</p>
+          </div>
+        </div>
+        <div class="refs">
+          <b>参考(授業者のnote記事):</b>
+          「理解の4段階モデル」 note.com/mst0402/n/n30647abca093 ／
+          「読解は国語の仕事?」 note.com/mst0402/n/n18376d54c587 ／
+          「『読解する』とは何か」 note.com/mst0402/n/nd1ae0ae0abee
+        </div>
+      </div>
+    </details>
+  </div>
+
+</div>
+
+<!-- ============ Page 2: 本時の授業デザイン ============ -->
+<div class="page">
+  <h1>本時の授業デザイン ─ 目指す姿に向けて、今日どう動くか</h1>
+  <div class="sub">
+    中1理科 / 50分 / <b>まとめマップ作成 2回目</b>
+    <span class="theme-tag">研究テーマ:子どもが主体感をもてる授業づくり〜自己調整〜</span>
+  </div>
+
+  <div class="meta-row">
+    <span class="label">単元内位置</span>
+    <span>中1生物 単元1「いろいろな生物とその共通点」/ 植物のつくり P34-35「果実をつくらない花」 / 前時 P31「花のつくり」のまとめマップ作成 → <b>本時 第2回目</b></span>
+  </div>
+  <div class="focus-row">
+    <span class="label">💡 今日ここを見てほしい</span>
+    教科書を1回読んだだけでは見えなかった「構造」を、子どもが <b>ラベリング → 抜き出し → 組み立て → 文章化</b> の順で自分の手で取り出していく姿。<br>
+    将来の自由進度学習で「教科書を自分で使いこなす」ための、その<b>前段階の1歩目・2歩目</b>。今日は教師が「型」を提示・主導する一斉指導の形をとります。
+  </div>
+
+  <div class="timebar">
+    <div class="tick" style="left: 0%"><span>0分</span></div>
+    <div class="tick" style="left: 10%"><span>5分</span></div>
+    <div class="tick" style="left: 90%"><span>45分</span></div>
+    <div class="tick" style="left: 100%"><span>50分</span></div>
+  </div>
+  <div class="spacer"></div>
+
+  <div class="phases">
+    <div class="phase p1">
+      <div class="mins">5分</div>
+      <h2><span class="num">1</span>導入</h2>
+      <div class="desc"><ul>
+        <li>前時(花のつくり)の振り返り</li>
+        <li>本時のページに入る</li>
+        <li><b>型の4ステップ</b>を再確認</li>
+      </ul></div>
+    </div>
+    <div class="arrow-col">➔</div>
+    <div class="phase p2">
+      <div class="mins">40分</div>
+      <h2><span class="num">2</span>展開 ─ 型の4ステップで教科書を読み解く</h2>
+      <div class="desc">教科書 P34-35「果実をつくらない花」を題材に、4ステップを順に体験する。(c)組み立ては<b>子どもの様子を見て、教師主導 ⇄ 生徒主導を切り替える</b>。</div>
+      <div class="steps-inline">
+        <div class="step-mini">
+          <span class="sn">a</span>
+          <div class="sname">ラベリング</div>
+          <div class="sdo">教科書をさらっと読み、<br>意味段落に名前をつける</div>
+        </div>
+        <div class="step-mini">
+          <span class="sn">b</span>
+          <div class="sname">抜き出し</div>
+          <div class="sdo">使えそうな語句を<br>本文から拾い出す</div>
+        </div>
+        <div class="step-mini">
+          <span class="sn">c</span>
+          <div class="sname">組み立て</div>
+          <div class="sdo">語句をマップに並べ、<br>線でつないで関係を示す</div>
+        </div>
+        <div class="step-mini">
+          <span class="sn">d</span>
+          <div class="sname">文章化</div>
+          <div class="sdo">マップを見ながら<br>自分の言葉で文に戻す</div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-col">➔</div>
+    <div class="phase p3">
+      <div class="mins">5分</div>
+      <h2><span class="num">3</span>確認テスト</h2>
+      <div class="desc"><ul>
+        <li><b>時間が余れば</b>実施</li>
+        <li>5分の確認テスト</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="lanes">
+    <div class="lane student" style="display:contents">
+      <div class="lane-label">👤 生徒</div>
+      <div class="lane-content">
+        <div class="cell"><ul><li>前時の振り返り</li><li>型を思い出す</li></ul></div>
+        <div class="cell"><ul>
+          <li>教科書を読み、自分でラベルを考える</li>
+          <li>語句を選んで抜き出す</li>
+          <li>マップに並べて線でつなぐ</li>
+          <li>マップを見て自分の言葉で文章化</li>
+        </ul></div>
+        <div class="cell"><ul>
+          <li>(時間が余れば)確認テスト</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="lane teacher" style="display:contents">
+      <div class="lane-label">👨‍🏫 教師</div>
+      <div class="lane-content">
+        <div class="cell"><ul>
+          <li>前時の振り返り提示</li>
+          <li>型の4ステップを再確認</li>
+        </ul></div>
+        <div class="cell"><ul>
+          <li>各ステップの手順を一斉に示す</li>
+          <li>(c)組み立ては様子を見て主導⇄委ねを判断</li>
+          <li>詰まった子に前ステップへ戻すよう促す</li>
+        </ul></div>
+        <div class="cell"><ul>
+          <li>(時間が余れば)採点補助</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ Page 3: 観察ツール ============ -->
+<div class="page">
+  <div class="p3-head">
+    <h1>観察ツール ─ 目指す姿に向かう瞬間をどう見取るか</h1>
+    <div class="desc">本時の位置づけを確認し、自己調整の観点で授業デザインを点検しつつ、子どもの主体性が見える瞬間を観察してメモしてください。</div>
+  </div>
+
+  <!-- 7段階スケール - 上部に薄帯 -->
+  <div class="scale-banner">
+    <div class="scale-left">
+      <h3>📊 授業スタイル 7段階スケール</h3>
+      <div class="scale7">
+        <div class="scale7-marker" style="left: 5%; transform: translateX(-50%)">本時:1</div>
+        <div class="scale7-bar"></div>
+        <div class="scale7-axis">
+          <div class="col"><span class="n">1</span><span class="lbl">一斉</span></div>
+          <div class="col"><span class="n">2</span></div>
+          <div class="col"><span class="n">3</span></div>
+          <div class="col"><span class="n">4</span></div>
+          <div class="col"><span class="n">5</span></div>
+          <div class="col"><span class="n">6</span></div>
+          <div class="col"><span class="n">7</span><span class="lbl">自己調整</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scale-right">
+      <b>位置づけの理由:</b> 本時は<b>「読むスキル」の習得段階</b>。型の4ステップは教師が一斉に主導、ふりかえりも組み込まない。生徒が選べる余地は「前ステップに戻る」「人に聞く」程度に限定的なため<b>1</b>に位置づく。型の定着後、段階的に右へ動かしていく設計。
+    </div>
+  </div>
+
+  <!-- 自己調整チェックリスト -->
+  <div class="check-section">
+    <h2>📋 自己調整チェックリスト ─ 本時の設計と観察(バイブルP9準拠)</h2>
+    <div class="desc-mini">事前✓=授業デザインに入れた / 子どもの姿は見学中に観察+メモ / <b>本時はレベル1のため未設計の項目が多い(次回以降のロードマップ)</b></div>
+
+    <div class="checklist">
+      <div class="hcell">段階</div>
+      <div class="hcell">観点</div>
+      <div class="hcell dsn">授業デザイン</div>
+      <div class="hcell obs">子どもの姿</div>
+
+      <div class="stage miz span3">見通す<br>(導入)</div>
+      <div class="axis">課題</div>
+      <div class="design"><span class="checkbox checked"></span><span class="main">課題を明確に提示</span><div class="detail">「教科書 P34-35 をまとめマップにする」を明示</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">課題に興味を示している</span><div class="memo">メモ:</div></div>
+
+      <div class="axis">流れ</div>
+      <div class="design"><span class="checkbox checked"></span><span class="main">授業の流れを示した</span><div class="detail">50分の3フェーズを提示</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">流れがわかっている</span><div class="memo">メモ:</div></div>
+
+      <div class="axis">方法</div>
+      <div class="design"><span class="checkbox checked"></span><span class="main">学習方法(型)を示した</span><div class="detail">ラベリング→抜き出し→組み立て→文章化の4ステップを掲示</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">方法について見通しをもてている</span><div class="memo">メモ:</div></div>
+
+      <div class="stage jik span4">実行する<br>(展開)</div>
+      <div class="axis">取り組み</div>
+      <div class="design"><span class="checkbox"></span><span class="main">型に沿って各自が頭を動かす場面</span><div class="detail">(本時は型を一斉提示・主導。自己調整観点では未設計)</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">型に沿って自分の頭で考えようとしている</span><div class="memo">メモ:</div></div>
+
+      <div class="axis">調整</div>
+      <div class="design"><span class="checkbox checked"></span><span class="main">前ステップに戻ってよいと示した</span><div class="detail">文章化で詰まったら抜き出し/組み立てに戻ってOK</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">詰まったときに前ステップに戻ろうとしている</span><div class="memo">メモ:</div></div>
+
+      <div class="axis">環境</div>
+      <div class="design"><span class="checkbox"></span><span class="main">学習環境の選択肢を用意した</span><div class="detail">(本時は教科書・ノートのみ。今後段階的に広げる)</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">自分で環境を整えようとしている</span><div class="memo">メモ:</div></div>
+
+      <div class="axis">援助要請</div>
+      <div class="design"><span class="checkbox checked"></span><span class="main">困ったときに聞ける雰囲気をつくった</span><div class="detail">友だち・教師に質問OKと事前提示。机間巡回</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">先生や友だちに相談している</span><div class="memo">メモ:</div></div>
+
+      <div class="stage fur span2">ふりかえる<br>(本時は実施しない)</div>
+      <div class="axis">効果</div>
+      <div class="design"><span class="checkbox"></span><span class="main">「型を使ってみた効果」を振り返る</span><div class="detail">(本時は実施しない。次の段階で組み込み予定)</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">─</span><div class="memo">(対象外)</div></div>
+
+      <div class="axis">接続</div>
+      <div class="design"><span class="checkbox"></span><span class="main">次の学習への繋がりを促した</span><div class="detail">(本時は実施しない。口頭で予告する程度)</div></div>
+      <div class="observe"><span class="checkbox"></span><span class="main">─</span><div class="memo">(対象外)</div></div>
+    </div>
+  </div>
+
+  <!-- 見学ポイント -->
+  <div class="obs-section">
+    <h2>📝 見学ポイント ─ 目指す姿に向かう瞬間</h2>
+    <div class="observe-grid">
+      <div class="obs-card">
+        <div class="ttl">🏷️ ラベルを考える瞬間</div>
+        <div class="body-s">教科書のどの部分にどんな名前をつけるか、自分の言葉で迷いながら決めている姿</div>
+        <div class="memo">誰が・どんな表情で・何と書いたか:</div>
+      </div>
+      <div class="obs-card">
+        <div class="ttl">🔗 線でつながる瞬間</div>
+        <div class="body-s">抜き出した語句が「あ、これとこれは関係がある」と結ばれていく姿</div>
+        <div class="memo">誰が・何と何をつないだか:</div>
+      </div>
+      <div class="obs-card">
+        <div class="ttl">💬 言葉に戻す瞬間</div>
+        <div class="body-s">マップを見て自分の言葉で文章化しようとしている姿(前ステップに戻る姿も)</div>
+        <div class="memo">誰が・どんな言い回しを選んだか:</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
